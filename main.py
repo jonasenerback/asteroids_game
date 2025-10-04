@@ -47,13 +47,19 @@ def main():
         for item in drawable_group:
             item.draw(screen)
 
-        #Check for collision
+        #Check for collision between player and astroids
         for asteorid in asteorid_group:
             collision_result = asteorid.collision(player)
             if collision_result:
                 print("Collision detected")
                 print("---- Game Over ----")
                 sys.exit(0)
+
+        # Check for collisions between shots and asteorids
+        for asteroid in asteorid_group:
+            for shot in shot_group:
+                if asteroid.collision(shot):
+                    asteroid.split()
 
         # Update screen
         pygame.display.flip()
